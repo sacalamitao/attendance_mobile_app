@@ -438,7 +438,11 @@ export function EventsScreen({
                 ))}
             </View>
           </View>
-
+        
+        <View style={styles.sectionHeaderRow}>
+          <Text style={styles.title}>Your Events</Text>
+          <Text style={styles.sectionHeaderAction}>{events.length} TOTAL</Text>
+        </View>
         <EventFilters activeFilter={activeFilter} eventCounts={eventCounts} onSelectFilter={selectFilter} />
 
         <View style={styles.eventList}>
@@ -496,6 +500,8 @@ const styles = StyleSheet.create({
   heroShell: {
     position: "relative",
     overflow: "hidden",
+    marginHorizontal: -18,
+    paddingHorizontal: 18,
     paddingBottom: 14,
     marginBottom: 18,
   },
@@ -503,23 +509,30 @@ const styles = StyleSheet.create({
     height: 12,
   },
   recentSection: {
-    marginTop: 18,
+    // marginTop: 18,
   },
   sectionHeaderRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 10,
+    marginTop: 20,
   },
   sectionHeaderTitle: {
     color: colors.text,
     fontFamily: fontFamily.extraBold,
-    fontSize: 15,
+    fontSize: 20,
   },
   sectionHeaderAction: {
     color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 9,
+  },
+  title: {
+    flex: 1,
+    color: colors.text,
+    fontFamily: fontFamily.extraBold,
+    fontSize: 20,
   },
   recentAttendeesRow: {
     flexDirection: "row",

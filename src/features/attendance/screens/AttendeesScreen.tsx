@@ -256,6 +256,8 @@ const styles = StyleSheet.create({
   heroShell: {
     position: "relative",
     overflow: "hidden",
+    marginHorizontal: -18,
+    paddingHorizontal: 18,
     paddingBottom: 14,
     marginBottom: 14,
   },
