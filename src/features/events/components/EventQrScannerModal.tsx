@@ -4,6 +4,7 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 
 interface EventQrScannerModalProps {
   errorMessage?: string | null;
@@ -53,7 +54,7 @@ export function EventQrScannerModal({ errorMessage, loading, onClose, onSubmit, 
           <View style={styles.header}>
             <Text style={styles.title}>Scan QR</Text>
             <Pressable onPress={onClose} hitSlop={8}>
-              <MaterialIcons name="close" size={22} color="#D7D3E8" />
+              <MaterialIcons name="close" size={22} color={colors.text} />
             </Pressable>
           </View>
 
@@ -77,7 +78,7 @@ export function EventQrScannerModal({ errorMessage, loading, onClose, onSubmit, 
             </CameraView>
           ) : (
             <View style={styles.scannerFrame}>
-              <MaterialIcons name="qr-code-scanner" size={54} color="#C9C2FF" />
+              <MaterialIcons name="qr-code-scanner" size={54} color={colors.accentText} />
               <Text style={styles.scannerText}>Camera permission is required to scan QR codes.</Text>
               <Pressable onPress={requestPermission} style={styles.permissionButton}>
                 <Text style={styles.permissionButtonText}>Allow Camera</Text>
@@ -89,7 +90,7 @@ export function EventQrScannerModal({ errorMessage, loading, onClose, onSubmit, 
             value={qrcode}
             onChangeText={setQrcode}
             placeholder="Paste or enter QR code"
-            placeholderTextColor="#777287"
+            placeholderTextColor={colors.textMuted}
             autoCapitalize="none"
             style={styles.input}
           />
@@ -109,15 +110,15 @@ export function EventQrScannerModal({ errorMessage, loading, onClose, onSubmit, 
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.68)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     padding: 18,
     justifyContent: "center",
   },
   card: {
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
   },
   header: {
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
@@ -135,8 +136,8 @@ const styles = StyleSheet.create({
     minHeight: 168,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#11101A",
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
@@ -147,33 +148,33 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(0,0,0,0.12)",
+    backgroundColor: "rgba(23, 32, 51, 0.08)",
   },
   scannerCorners: {
     width: 154,
     height: 154,
     borderRadius: 18,
     borderWidth: 2,
-    borderColor: "#C9C2FF",
+    borderColor: colors.border,
   },
   scannerText: {
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
   },
   input: {
     minHeight: 48,
     borderRadius: 10,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-    color: "#F2EEF9",
+    borderColor: colors.border,
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 13,
     paddingHorizontal: 12,
   },
   errorText: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.bold,
     fontSize: 12,
     lineHeight: 17,
@@ -182,20 +183,20 @@ const styles = StyleSheet.create({
   permissionButton: {
     height: 36,
     borderRadius: 12,
-    backgroundColor: "rgba(124,120,255,0.16)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 12,
   },
   permissionButtonText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 11,
   },
   button: {
     height: 48,
     borderRadius: 12,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 14,
@@ -204,7 +205,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   buttonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },

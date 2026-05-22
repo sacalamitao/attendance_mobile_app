@@ -4,6 +4,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
 import { formatEventDate, formatEventTime } from "../utils/eventDate";
+import { colors } from "../../../shared/theme";
 
 interface ConfirmCreateEventModalProps {
   date: string;
@@ -35,7 +36,7 @@ export function ConfirmCreateEventModal({
       <View style={styles.backdrop}>
         <View style={styles.card}>
           <View style={styles.iconBadge}>
-            <MaterialIcons name="event-available" size={28} color="#FFFFFF" />
+            <MaterialIcons name="event-available" size={28} color={colors.textOnAccent} />
           </View>
           <Text style={styles.title}>Confirm event</Text>
           <Text style={styles.subtitle}>Review the details before creating this event.</Text>
@@ -53,11 +54,11 @@ export function ConfirmCreateEventModal({
               </Text>
             ) : null}
             <View style={styles.eventDateRow}>
-              <MaterialIcons name="event" size={15} color="#AFAAFF" />
+              <MaterialIcons name="event" size={15} color={colors.accentText} />
               <Text style={styles.eventDateText}>{formatEventDate(date)}</Text>
             </View>
             <View style={styles.eventDateRow}>
-              <MaterialIcons name="schedule" size={15} color="#AFAAFF" />
+              <MaterialIcons name="schedule" size={15} color={colors.accentText} />
               <Text style={styles.eventDateText}>{formatEventTime(date)}</Text>
             </View>
           </View>
@@ -83,58 +84,58 @@ export function ConfirmCreateEventModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     justifyContent: "center",
     padding: 18,
   },
   card: {
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
   },
   iconBadge: {
     width: 52,
     height: 52,
     borderRadius: 17,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 14,
   },
   title: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   subtitle: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     marginTop: 4,
   },
   summaryCard: {
     borderRadius: 14,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.06)",
+    borderColor: colors.border,
     padding: 14,
     gap: 8,
     marginTop: 16,
   },
   eventTitle: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 16,
   },
   eventMeta: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
   },
   eventDescription: {
-    color: "#898397",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
     lineHeight: 16,
@@ -145,12 +146,12 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   eventDateText: {
-    color: "#DAD5E6",
+    color: colors.text,
     fontFamily: fontFamily.bold,
     fontSize: 12,
   },
   errorText: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.bold,
     fontSize: 12,
     lineHeight: 17,
@@ -165,12 +166,12 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   secondaryButtonText: {
-    color: "#D7D3E8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -178,7 +179,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   primaryButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },

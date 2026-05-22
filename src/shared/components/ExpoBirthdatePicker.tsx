@@ -1,6 +1,7 @@
 import React from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { colors } from "../theme";
 
 interface Props {
   date: Date | null;
@@ -22,14 +23,14 @@ export function ExpoBirthdatePicker({
         style={{
           height: 48,
           borderRadius: 10,
-          backgroundColor: "#211F2D",
+          backgroundColor: colors.surfaceSoft,
           justifyContent: "center",
           paddingHorizontal: 12,
           borderWidth: 1,
-          borderColor: "rgba(255,255,255,0.05)",
+          borderColor: colors.border,
         }}
       >
-        <Text style={{ color: date ? "#F2EEF9" : "#777287" }}>
+        <Text style={{ color: date ? colors.text : colors.textMuted }}>
           {date
             ? date.toISOString().split("T")[0]
             : "Select Birthdate"}

@@ -13,6 +13,7 @@ import { ProfileStatGrid } from "../components/ProfileStatGrid";
 import { fetchProfileThunk, hydrateSessionThunk, logoutThunk } from "../store/authThunks";
 import { selectEvents } from "../../events/eventsSelectors";
 import { selectActivityAttendees, selectRegisteredAttendees } from "../../attendance/attendanceSelectors";
+import { colors } from "../../../shared/theme";
 
 export function ProfileScreen() {
   const dispatch = useAppDispatch();
@@ -48,9 +49,9 @@ export function ProfileScreen() {
         <RefreshControl
           refreshing={refreshing}
           onRefresh={onRefresh}
-          tintColor="#C9C2FF"
-          colors={["#615BFF"]}
-          progressBackgroundColor="#181824"
+          tintColor={colors.accent}
+          colors={[colors.accent]}
+          progressBackgroundColor={colors.surface}
         />
       }
       showsVerticalScrollIndicator={false}
@@ -61,7 +62,7 @@ export function ProfileScreen() {
           <Text style={styles.subtitle}>Manage your account and access.</Text>
         </View>
         <View style={styles.headerIcon}>
-          <MaterialIcons name="person" size={22} color="#C9C2FF" />
+          <MaterialIcons name="person" size={22} color={colors.accent} />
         </View>
       </View>
 
@@ -86,7 +87,7 @@ export function ProfileScreen() {
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
   },
   content: {
     flexGrow: 1,
@@ -101,12 +102,12 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   title: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 24,
   },
   subtitle: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     marginTop: 2,
@@ -115,9 +116,9 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: "#1B1A26",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   sectionTitle: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 14,
     marginBottom: 2,

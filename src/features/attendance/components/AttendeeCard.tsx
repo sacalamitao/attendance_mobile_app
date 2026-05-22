@@ -6,6 +6,7 @@ import { Swipeable } from "react-native-gesture-handler";
 import { fontFamily } from "../../../shared/constants/typography";
 import type { RegisteredAttendee } from "../types";
 import { AttendeeQRCodeModal } from "./AttendeeQRCodeModal";
+import { colors } from "../../../shared/theme";
 
 interface AttendeeCardProps {
   attendee: RegisteredAttendee;
@@ -30,12 +31,12 @@ export function AttendeeCard({ attendee, onDeleteReveal, onPress }: AttendeeCard
   }, []);
 
   const renderRightActions = () => (
-    <Pressable onPress={handleDeleteReveal} style={styles.deleteAction}>
-      <View style={styles.deleteActionInner}>
-        <MaterialIcons name="delete-outline" size={22} color="#FFFFFF" />
-        <Text style={styles.deleteActionText}>Delete</Text>
-      </View>
-    </Pressable>
+      <Pressable onPress={handleDeleteReveal} style={styles.deleteAction}>
+        <View style={styles.deleteActionInner}>
+        <MaterialIcons name="delete-outline" size={22} color={colors.textOnAccent} />
+          <Text style={styles.deleteActionText}>Delete</Text>
+        </View>
+      </Pressable>
   );
 
   return (
@@ -70,7 +71,7 @@ export function AttendeeCard({ attendee, onDeleteReveal, onPress }: AttendeeCard
           hitSlop={8}
           style={styles.qrButton}
         >
-          <MaterialIcons name="qr-code-2" size={20} color="#BEB7FF" />
+        <MaterialIcons name="qr-code-2" size={20} color={colors.accentText} />
         </Pressable>
 
         <AttendeeQRCodeModal
@@ -98,9 +99,9 @@ const styles = StyleSheet.create({
   card: {
     minHeight: 76,
     borderRadius: 14,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 14,
@@ -113,11 +114,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
-    backgroundColor: "#2F425B",
+    borderColor: colors.border,
+    backgroundColor: colors.accentSoft,
   },
   avatarInitials: {
-    color: "#F5F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 14,
   },
@@ -125,12 +126,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    color: "#E9E4F3",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
   role: {
-    color: "#A8A2B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     marginTop: 3,
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 12,
-    backgroundColor: "rgba(124,120,255,0.1)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
     marginVertical: 4,
     marginLeft: 10,
     borderRadius: 14,
-    backgroundColor: "#FF6A4A",
+    backgroundColor: "#C83F56",
   },
   deleteActionInner: {
     flex: 1,
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   deleteActionText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 12,
   },

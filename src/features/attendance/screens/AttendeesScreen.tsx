@@ -18,6 +18,7 @@ import { useRegisteredAttendees } from "../hooks/useRegisteredAttendees";
 import type { CreateAttendeePayload } from "../types";
 import { ScreenHeroBackdrop } from "../../../shared/components/ScreenHeroBackdrop";
 import { ScreenHeroHeader } from "../../../shared/components/ScreenHeroHeader";
+import { colors } from "../../../shared/theme";
 
 interface AttendeesScreenProps {
   dashboardAction?: "createEvent" | "addAttendee" | "scanQr" | "reports" | null;
@@ -159,9 +160,9 @@ export function AttendeesScreen({ dashboardAction, onConsumeDashboardAction }: A
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#C9C2FF"
-            colors={["#615BFF"]}
-            progressBackgroundColor="#181824"
+            tintColor={colors.accent}
+            colors={[colors.accent]}
+            progressBackgroundColor={colors.surface}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -179,7 +180,7 @@ export function AttendeesScreen({ dashboardAction, onConsumeDashboardAction }: A
 
         {filterActive ? (
           <View style={styles.filterNote}>
-            <MaterialIcons name="verified-user" size={15} color="#AFAAFF" />
+            <MaterialIcons name="verified-user" size={15} color={colors.accentText} />
             <Text style={styles.filterNoteText}>Showing registered attendees with QR access.</Text>
           </View>
         ) : null}
@@ -202,7 +203,7 @@ export function AttendeesScreen({ dashboardAction, onConsumeDashboardAction }: A
 
         {attendees.length === 0 ? (
           <View style={styles.emptyState}>
-            <MaterialIcons name="group-off" size={34} color="#716C85" />
+            <MaterialIcons name="group-off" size={34} color={colors.textMuted} />
             <Text style={styles.emptyTitle}>No attendees found</Text>
             <Text style={styles.emptyText}>Try a different search or add a new attendee.</Text>
           </View>
@@ -210,7 +211,7 @@ export function AttendeesScreen({ dashboardAction, onConsumeDashboardAction }: A
       </ScrollView>
 
       <Pressable style={styles.fab} onPress={() => setCreateOpen(true)}>
-        <MaterialIcons name="add" size={30} color="#FFFFFF" />
+        <MaterialIcons name="add" size={30} color={colors.textOnAccent} />
       </Pressable>
 
       <CreateAttendeeModal
@@ -242,7 +243,7 @@ function getCreateErrorMessage(error: unknown) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
   },
   scrollView: {
     flex: 1,
@@ -264,9 +265,9 @@ const styles = StyleSheet.create({
   filterNote: {
     minHeight: 34,
     borderRadius: 11,
-    backgroundColor: "rgba(124,120,255,0.11)",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "rgba(124,120,255,0.18)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
@@ -274,7 +275,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   filterNoteText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.bold,
     fontSize: 11,
   },
@@ -288,12 +289,12 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   emptyTitle: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
   emptyText: {
-    color: "#918BA1",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
   },
@@ -304,10 +305,10 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 18,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#3327FF",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.32,
     shadowRadius: 16,

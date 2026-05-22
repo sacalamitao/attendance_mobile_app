@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 
 interface AttendeesSectionHeaderProps {
   total: number;
@@ -29,20 +30,20 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   badge: {
     height: 26,
     borderRadius: 9,
-    backgroundColor: "#302E3E",
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 9,
   },
   badgeText: {
-    color: "#B9B3C8",
+    color: colors.textSoft,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },

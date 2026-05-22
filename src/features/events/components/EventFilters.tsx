@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
 import { EVENT_FILTERS, EventFilter } from "../utils/eventFilters";
+import { colors } from "../../../shared/theme";
 
 interface EventFiltersProps {
   activeFilter: EventFilter;
@@ -36,9 +37,9 @@ const styles = StyleSheet.create({
   filterBar: {
     minHeight: 42,
     borderRadius: 10,
-    backgroundColor: "#15131E",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.04)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     padding: 4,
@@ -52,14 +53,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   filterTabActive: {
-    backgroundColor: "#302E45",
+    backgroundColor: colors.surfaceSoft,
   },
   filterText: {
-    color: "#A8A2B7",
+    color: colors.textMuted,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },
   filterTextActive: {
-    color: "#DAD5FF",
+    color: colors.text,
   },
 });

@@ -9,6 +9,7 @@ import { DashboardScreen } from "../features/dashboard/screens/DashboardScreen";
 import { EventsScreen } from "../features/events/screens/EventsScreen";
 import { SafeScreen } from "../shared/components/SafeScreen";
 import { fontFamily } from "../shared/constants/typography";
+import { colors } from "../shared/theme";
 
 type MainTabKey = "Home" | "Events" | "Attendees" | "Profile";
 type DashboardAction = "createEvent" | "addAttendee" | "scanQr" | "reports" | null;
@@ -27,7 +28,7 @@ const TAB_ICONS: Record<MainTabKey, React.ComponentProps<typeof MaterialIcons>["
 };
 
 function TabIcon({ tab, active }: { tab: MainTabKey; active: boolean }) {
-  const iconColor = active ? "#F0E8FF" : "#C9BED1";
+  const iconColor = active ? colors.text : colors.textMuted;
 
   return <MaterialIcons name={TAB_ICONS[tab]} size={22} color={iconColor} />;
 }
@@ -127,7 +128,7 @@ export function MainNavigator() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#070A13",
+    backgroundColor: colors.appBackground,
   },
   content: {
     flex: 1,
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
   tabBarOuter: {
     paddingHorizontal: 16,
     paddingTop: 12,
-    backgroundColor: "#070A13",
+    backgroundColor: colors.appBackground,
     alignItems: "center",
   },
   tabBarInner: {
@@ -144,13 +145,13 @@ const styles = StyleSheet.create({
     height: 52,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#21122D",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(219,207,255,0.22)",
+    borderColor: colors.border,
     borderRadius: 24,
     paddingHorizontal: TAB_BAR_PADDING,
     overflow: "hidden",
-    shadowColor: "#120018",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.38,
     shadowRadius: 18,
@@ -169,21 +170,21 @@ const styles = StyleSheet.create({
     width: ACTIVE_PILL_WIDTH,
     height: 38,
     borderRadius: 20,
-    backgroundColor: "#49305F",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(229,218,255,0.2)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    shadowColor: "#000000",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.22,
     shadowRadius: 8,
     elevation: 3,
   },
   activePillText: {
-    color: "#EEE7FF",
+    color: colors.text,
     fontFamily: fontFamily.bold,
     fontSize: 12,
     letterSpacing: 0,

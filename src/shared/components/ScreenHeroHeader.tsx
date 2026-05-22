@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../constants/typography";
+import { colors } from "../theme";
 
 function getDisplayName(email?: string | null) {
   if (!email) return "Explorer";
@@ -41,7 +42,7 @@ export function ScreenHeroHeader({ email, title }: ScreenHeroHeaderProps) {
         </View>
       </View>
       <View style={styles.iconWrap}>
-        <MaterialIcons name="notifications-none" size={22} color="#EEF5FF" />
+        <MaterialIcons name="notifications-none" size={22} color={colors.text} />
       </View>
     </View>
   );
@@ -63,25 +64,25 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: "#263E55",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarInitial: {
-    color: "#F4F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
   kicker: {
-    color: "#D8D2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.bold,
     fontSize: 12,
   },
   title: {
     marginTop: 1,
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 19,
     letterSpacing: 0.2,
@@ -92,8 +93,8 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
   },
 });

@@ -7,6 +7,8 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
+import { colors } from "../../../shared/theme";
 
 interface AuthFormProps {
   email: string;
@@ -29,6 +31,8 @@ export function AuthForm({
   onChangePassword,
   onSubmit,
 }: AuthFormProps) {
+  const [showPassword, setShowPassword] = React.useState(false);
+
   return (
     <View style={styles.container}>
       <Text style={styles.label}>Email Address</Text>
@@ -39,24 +43,35 @@ export function AuthForm({
         keyboardType="email-address"
         autoCapitalize="none"
         placeholder="name@company.com"
-        placeholderTextColor="#6E7699"
+        placeholderTextColor={colors.textMuted}
       />
 
       <Text style={styles.label}>Password</Text>
-      <TextInput
-        value={password}
-        onChangeText={onChangePassword}
-        secureTextEntry
-        style={styles.input}
-        autoCapitalize="none"
-        placeholder="••••••••"
-        placeholderTextColor="#6E7699"
-      />
+      <View style={styles.passwordRow}>
+        <TextInput
+          value={password}
+          onChangeText={onChangePassword}
+          secureTextEntry={!showPassword}
+          style={[styles.input, styles.passwordInput]}
+          autoCapitalize="none"
+          placeholder="••••••••"
+          placeholderTextColor={colors.textMuted}
+        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={showPassword ? "Hide password" : "Show password"}
+          onPress={() => setShowPassword((value) => !value)}
+          style={styles.passwordToggle}
+          hitSlop={8}
+        >
+          <MaterialIcons name={showPassword ? "visibility-off" : "visibility"} size={20} color={colors.textMuted} />
+        </Pressable>
+      </View>
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <Pressable style={styles.button} onPress={onSubmit} disabled={loading}>
-        {loading ? <ActivityIndicator color="#F5F6FF" /> : <Text style={styles.buttonText}>{submitLabel}</Text>}
+        {loading ? <ActivityIndicator color={colors.textOnAccent} /> : <Text style={styles.buttonText}>{submitLabel}</Text>}
       </Pressable>
     </View>
   );
@@ -67,37 +82,51 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   label: {
-    color: "#C1C6E2",
+    color: colors.textSoft,
     fontSize: 14,
     fontWeight: "600",
     marginTop: 4,
   },
   input: {
-    backgroundColor: "#1A1D33",
-    borderColor: "rgba(123,136,255,0.26)",
+    backgroundColor: colors.surfaceSoft,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 14,
-    color: "#F3F5FF",
+    color: colors.text,
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 16,
   },
+  passwordRow: {
+    position: "relative",
+    justifyContent: "center",
+  },
+  passwordInput: {
+    paddingRight: 48,
+  },
+  passwordToggle: {
+    position: "absolute",
+    right: 14,
+    top: 0,
+    bottom: 0,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   error: {
-    color: "#FF8FA3",
+    color: "#9F4D56",
     marginTop: 6,
   },
   button: {
     marginTop: 12,
-    backgroundColor: "#6366F1",
+    backgroundColor: colors.accent,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 14,
   },
   buttonText: {
-    color: "#F4F6FF",
+    color: colors.textOnAccent,
     fontSize: 18,
     fontWeight: "700",
   },
 });
-

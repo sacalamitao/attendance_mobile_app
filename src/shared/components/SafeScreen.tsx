@@ -10,6 +10,7 @@ import {
   ViewStyle,
 } from "react-native";
 import { Edge, SafeAreaView } from "react-native-safe-area-context";
+import { colors } from "../theme";
 
 interface SafeScreenProps extends PropsWithChildren {
   edges?: Edge[];
@@ -37,9 +38,9 @@ export function SafeScreen({
     <RefreshControl
       refreshing={refreshing}
       onRefresh={onRefresh}
-      tintColor="#C9C2FF"
-      colors={["#615BFF"]}
-      progressBackgroundColor="#181824"
+      tintColor={colors.accent}
+      colors={[colors.accent]}
+      progressBackgroundColor={colors.surface}
     />
   ) : undefined;
 
@@ -80,7 +81,7 @@ export function SafeScreen({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#090B18",
+    backgroundColor: colors.appBackground,
   },
   keyboardAvoidingView: {
     flex: 1,

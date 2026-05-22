@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, Image, Animated } from "react-native";
 
 import { SafeScreen } from "../../../shared/components/SafeScreen";
 import { useVerse } from "../../../shared/state/VerseProvider";
+import { colors } from "../../../shared/theme";
 
 interface AuthShellProps extends PropsWithChildren {
   title: string;
@@ -55,7 +56,7 @@ export function AuthShell({
       <View style={styles.headerContainer}>
         <View style={styles.logoPlaceholder}>
           <Image
-            source={require("../../../../assets/jil-logo-white.png")}
+            source={require("../../../../assets/icon.png")}
             style={styles.logo}
           />
         </View>
@@ -88,7 +89,7 @@ export function AuthShell({
 
 const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: "#090B18",
+    backgroundColor: colors.appBackground,
   },
   content: {
     paddingHorizontal: 20,
@@ -116,13 +117,13 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#F4F5FF",
+    color: colors.text,
     fontSize: 34,
     fontWeight: "800",
   },
 
   subtitle: {
-    color: "#B8BEDA",
+    color: colors.textSoft,
     marginTop: 8,
     fontSize: 16,
     textAlign: "center",
@@ -135,13 +136,13 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "rgba(99,102,241,0.12)",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "rgba(132,143,255,0.25)",
+    borderColor: colors.borderSoft,
   },
 
   verseText: {
-    color: "#F4F5FF",
+    color: colors.text,
     fontSize: 14,
     lineHeight: 20,
     textAlign: "center",
@@ -150,16 +151,16 @@ const styles = StyleSheet.create({
 
   verseRef: {
     marginTop: 6,
-    color: "#B8BEDA",
+    color: colors.textSoft,
     fontSize: 12,
     textAlign: "center",
   },
 
   card: {
     borderRadius: 24,
-    backgroundColor: "rgba(20,22,42,0.92)",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(132,143,255,0.24)",
+    borderColor: colors.border,
     padding: 18,
     gap: 12,
   },

@@ -2,7 +2,7 @@ import type { RegisteredAttendee } from "../../attendance/types";
 import type { EventItem } from "../../events/store/eventsSlice";
 import { getEventFilter } from "../../events/utils/eventFilters";
 
-const EVENT_ACCENTS = ["#1D5EFF", "#4B7CFF", "#2BDAA8", "#FF8E73", "#8B6BFF", "#2F9BFF"];
+const EVENT_ACCENTS = ["#ABCAAF", "#7EAA84", "#5B8C62", "#507F57", "#3B5A40", "#324936"];
 
 export function getTimestamp(value?: string) {
   const timestamp = value ? new Date(value).getTime() : Number.NaN;

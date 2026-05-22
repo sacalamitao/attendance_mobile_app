@@ -7,6 +7,7 @@ import { SafeScreen } from "../shared/components/SafeScreen";
 import { AuthNavigator } from "./AuthNavigator";
 import { MainNavigator } from "./MainNavigator";
 import { hydrateSessionThunk } from "../features/auth/store/authThunks";
+import { colors } from "../shared/theme";
 
 export function RootNavigator() {
   const dispatch = useAppDispatch();
@@ -19,8 +20,8 @@ export function RootNavigator() {
 
   if (loading && !isAuthenticated) {
     return (
-      <SafeScreen contentStyle={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#7C85FF" />
+        <SafeScreen contentStyle={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={colors.accent} />
         <Text style={styles.loadingText}>Preparing secure workspace…</Text>
       </SafeScreen>
     );
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   loadingText: {
-    color: "#C8CEEE",
+    color: colors.textSoft,
     fontSize: 15,
   },
 });

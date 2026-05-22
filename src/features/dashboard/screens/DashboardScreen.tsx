@@ -1,6 +1,6 @@
 import React from "react";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ImageBackground, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Line, Rect, Svg, Text as SvgText } from "react-native-svg";
 
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
@@ -26,6 +26,8 @@ import {
 } from "../utils/dashboardHelpers";
 import { ScreenHeroBackdrop } from "../../../shared/components/ScreenHeroBackdrop";
 import { ScreenHeroHeader } from "../../../shared/components/ScreenHeroHeader";
+import { colors } from "../../../shared/theme";
+import { getEventCardBackgroundSource } from "../../../shared/utils/eventCardBackground";
 
 type DashboardAction = "createEvent" | "addAttendee" | "scanQr" | "reports";
 
@@ -43,15 +45,13 @@ function QuickActionCard({
   onPress?: () => void;
 }) {
   return (
-    <Pressable onPress={onPress} style={[styles.quickActionCard, primary && styles.quickActionCardPrimary]}>
-      <View style={[styles.quickActionIcon, primary && styles.quickActionIconPrimary]}>
-        <MaterialIcons
-          name={icon === "event" ? "event" : icon === "attendee" ? "person-add-alt-1" : "qr-code-scanner"}
-          size={23}
-          color="#FFFFFF"
-        />
-      </View>
-      <Text style={[styles.quickActionLabel, primary && styles.quickActionLabelPrimary]}>{label}</Text>
+    <Pressable onPress={onPress} style={styles.quickActionCard}>
+      <MaterialIcons
+        name={icon === "event" ? "event" : icon === "attendee" ? "person-add-alt-1" : "qr-code-scanner"}
+        size={26}
+        color={primary ? colors.accentText : colors.text}
+      />
+      <Text style={styles.quickActionLabel}>{label}</Text>
     </Pressable>
   );
 }
@@ -107,6 +107,7 @@ function EventCard({
 }) {
   const status = getEventFilter(event);
   const isHero = variant === "hero";
+  const backgroundSource = getEventCardBackgroundSource(event.id);
 
   return (
     <Pressable
@@ -118,36 +119,46 @@ function EventCard({
         status === "Closed" && (isHero ? styles.heroEventCardClosed : styles.carouselEventCardClosed),
       ]}
     >
-      <View style={styles.eventCardGlowOne} />
-      <View style={styles.eventCardGlowTwo} />
+      <ImageBackground
+        source={backgroundSource}
+        resizeMode="cover"
+        blurRadius={isHero ? 10 : 8}
+        imageStyle={styles.eventCardImage}
+        style={[styles.eventCardSurface, isHero && styles.eventCardSurfaceHero]}
+      >
+        <View style={[styles.eventCardBackdrop, isHero && styles.eventCardBackdropHero]} />
+        <View style={[styles.eventCardInner, isHero && styles.eventCardInnerHero]}>
+          <View style={[styles.eventCardGlass, isHero && styles.eventCardGlassHero]}>
+            <View style={styles.eventCardTopRow}>
+              <StatusPill label={status} />
+              <Text style={[styles.eventCardCount, isHero && styles.eventCardCountHero]}>{attendeeCount} attendees</Text>
+            </View>
 
-      <View style={styles.eventCardTopRow}>
-        <StatusPill label={status} />
-        <Text style={[styles.eventCardCount, isHero && styles.eventCardCountHero]}>{attendeeCount} attendees</Text>
-      </View>
+            <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardTitle, isHero && styles.eventCardTitleHero]}>
+              {event.title}
+            </Text>
 
-      <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardTitle, isHero && styles.eventCardTitleHero]}>
-        {event.title}
-      </Text>
+            <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardLocation, isHero && styles.eventCardLocationHero]}>
+              {event.location ?? "No location set"}
+            </Text>
 
-      <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardLocation, isHero && styles.eventCardLocationHero]}>
-        {event.location ?? "No location set"}
-      </Text>
+            <View style={styles.eventCardMetaRow}>
+              <View style={styles.eventCardMetaItem}>
+                <MaterialIcons name="schedule" size={14} color={isHero ? colors.accentText : colors.textMuted} />
+                <Text style={[styles.eventCardMetaText, isHero && styles.eventCardMetaTextHero]}>
+                  {formatEventDate(event.date)} • {formatEventTime(event.date)}
+                </Text>
+              </View>
+            </View>
 
-      <View style={styles.eventCardMetaRow}>
-        <View style={styles.eventCardMetaItem}>
-          <MaterialIcons name="schedule" size={14} color={isHero ? "#C9C2FF" : "#918BA1"} />
-          <Text style={[styles.eventCardMetaText, isHero && styles.eventCardMetaTextHero]}>
-            {formatEventDate(event.date)} • {formatEventTime(event.date)}
-          </Text>
+            {event.description ? (
+              <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardDescription, isHero && styles.eventCardDescriptionHero]}>
+                {event.description}
+              </Text>
+            ) : null}
+          </View>
         </View>
-      </View>
-
-      {event.description ? (
-        <Text numberOfLines={1} ellipsizeMode="tail" style={[styles.eventCardDescription, isHero && styles.eventCardDescriptionHero]}>
-          {event.description}
-        </Text>
-      ) : null}
+      </ImageBackground>
     </Pressable>
   );
 }
@@ -168,7 +179,7 @@ function EventCarousel({
   if (sortedEvents.length === 0) {
     return (
       <View style={styles.emptyFeedCard}>
-        <MaterialIcons name="event-busy" size={24} color="#7F8CB0" />
+        <MaterialIcons name="event-busy" size={24} color={colors.textMuted} />
         <Text style={styles.emptyFeedTitle}>No events yet</Text>
         <Text style={styles.emptyFeedText}>Create an event to start the recent activity carousel.</Text>
       </View>
@@ -233,7 +244,7 @@ function AttendanceChart({
   if (chartData.length === 0) {
     return (
       <View style={styles.chartEmptyCard}>
-        <MaterialIcons name="insights" size={22} color="#7F8CB0" />
+        <MaterialIcons name="insights" size={22} color={colors.textMuted} />
         <Text style={styles.emptyFeedTitle}>No attendance data yet</Text>
         <Text style={styles.emptyFeedText}>Once events have attendees, the snapshot graph will appear here.</Text>
       </View>
@@ -269,12 +280,12 @@ function AttendanceChart({
 
             return (
               <React.Fragment key={`${item.title}-${item.dateLabel}`}>
-                <SvgText x={x + barWidth / 2} y={18} textAnchor="middle" fill="#9FB0CA" fontSize="10" fontWeight="700">
+                <SvgText x={x + barWidth / 2} y={18} textAnchor="middle" fill={colors.textMuted} fontSize="10" fontWeight="700">
                   {`${item.rate}%`}
                 </SvgText>
-                <Rect x={x} y={y} width={barWidth} height={barHeight} rx="10" fill="#2B74FF" />
-                <Rect x={x} y={y + Math.max(0, barHeight - 14)} width={barWidth} height={14} rx="10" fill="#1854D9" opacity="0.55" />
-                <SvgText x={x + barWidth / 2} y={158} textAnchor="middle" fill="#918BA1" fontSize="10" fontWeight="700">
+                <Rect x={x} y={y} width={barWidth} height={barHeight} rx="10" fill={colors.accent} />
+                <Rect x={x} y={y + Math.max(0, barHeight - 14)} width={barWidth} height={14} rx="10" fill={colors.textSoft} opacity="0.55" />
+                <SvgText x={x + barWidth / 2} y={158} textAnchor="middle" fill={colors.textMuted} fontSize="10" fontWeight="700">
                   {item.dateLabel}
                 </SvgText>
               </React.Fragment>
@@ -304,7 +315,7 @@ function AttendeeCarousel({ attendees }: { attendees: RegisteredAttendee[] }) {
   if (sortedAttendees.length === 0) {
     return (
       <View style={styles.emptyFeedCard}>
-        <MaterialIcons name="groups" size={24} color="#7F8CB0" />
+        <MaterialIcons name="groups" size={24} color={colors.textMuted} />
         <Text style={styles.emptyFeedTitle}>No attendees yet</Text>
         <Text style={styles.emptyFeedText}>Recently added attendees will appear here as a carousel.</Text>
       </View>
@@ -385,7 +396,7 @@ export function DashboardScreen({ onQuickAction, onOpenEvent }: DashboardScreenP
           />
         ) : (
           <View style={styles.heroEmptyCard}>
-            <MaterialIcons name="event-note" size={24} color="#DDEBFF" />
+            <MaterialIcons name="event-note" size={24} color={colors.accentSoft} />
             <Text style={styles.heroEmptyTitle}>No event to feature yet</Text>
             <Text style={styles.heroEmptyText}>Use Create event to populate the dashboard hero.</Text>
           </View>
@@ -398,9 +409,9 @@ export function DashboardScreen({ onQuickAction, onOpenEvent }: DashboardScreenP
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor="#2B74FF"
-              colors={["#2B74FF"]}
-              progressBackgroundColor="#FFFFFF"
+              tintColor={colors.accent}
+              colors={[colors.accent]}
+              progressBackgroundColor={colors.surface}
             />
           }
           showsVerticalScrollIndicator={false}
@@ -442,22 +453,23 @@ export function DashboardScreen({ onQuickAction, onOpenEvent }: DashboardScreenP
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
   },
   hero: {
-    minHeight: 252,
+    minHeight: 300,
     paddingHorizontal: 18,
     paddingTop: 12,
     paddingBottom: 12,
     overflow: "hidden",
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.heroSection,
+    marginBottom: -12,
   },
   heroCopy: {
     marginTop: 14,
     marginBottom: 12,
   },
   heroEyebrow: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
     textTransform: "uppercase",
@@ -468,44 +480,43 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
-    padding: 15,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     marginBottom: 10,
-    shadowColor: "#000000",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.28,
     shadowRadius: 18,
     elevation: 10,
   },
   heroEventCardOngoing: {
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
   },
   heroEventCardUpcoming: {
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
   },
   heroEventCardClosed: {
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
   },
   heroEmptyCard: {
     minHeight: 156,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 18,
     gap: 7,
   },
   heroEmptyTitle: {
-    color: "#FFFFFF",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 16,
     textAlign: "center",
   },
   heroEmptyText: {
-    color: "#918BA1",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 16,
@@ -516,26 +527,63 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
-    padding: 15,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     height: 188,
-    shadowColor: "#000000",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.24,
     shadowRadius: 14,
     elevation: 6,
   },
   carouselEventCardOngoing: {
-    borderColor: "rgba(201,194,255,0.14)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   carouselEventCardUpcoming: {
-    borderColor: "rgba(201,194,255,0.1)",
+    borderColor: colors.border,
   },
   carouselEventCardClosed: {
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  eventCardSurface: {
+    minHeight: 188,
+    borderRadius: 20,
+  },
+  eventCardSurfaceHero: {
+    minHeight: 162,
+  },
+  eventCardImage: {
+    borderRadius: 20,
+  },
+  eventCardBackdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(255, 255, 255, 0.04)",
+  },
+  eventCardBackdropHero: {
+    backgroundColor: "rgba(255, 255, 255, 0.03)",
+  },
+  eventCardInner: {
+    padding: 12,
+    minHeight: 188,
+    justifyContent: "center",
+  },
+  eventCardInnerHero: {
+    minHeight: 162,
+  },
+  eventCardGlass: {
+    minHeight: 164,
+    borderRadius: 16,
+    padding: 14,
+    justifyContent: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.82)",
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.52)",
+  },
+  eventCardGlassHero: {
+    minHeight: 138,
+    backgroundColor: "rgba(255, 255, 255, 0.78)",
   },
   eventCardGlowOne: {
     position: "absolute",
@@ -544,7 +592,7 @@ const styles = StyleSheet.create({
     width: 104,
     height: 104,
     borderRadius: 52,
-    backgroundColor: "rgba(95,103,255,0.12)",
+    backgroundColor: colors.accentSoft,
   },
   eventCardGlowTwo: {
     position: "absolute",
@@ -553,7 +601,7 @@ const styles = StyleSheet.create({
     width: 94,
     height: 94,
     borderRadius: 47,
-    backgroundColor: "rgba(47,66,91,0.16)",
+    backgroundColor: colors.surfaceSoft,
   },
   eventCardTopRow: {
     flexDirection: "row",
@@ -567,44 +615,44 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(95,103,255,0.14)",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
   },
   statusPillText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 9,
     letterSpacing: 0.5,
   },
   eventCardCount: {
-    color: "#8F8B9D",
+    color: "#42516A",
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },
   eventCardCountHero: {
-    color: "#DDEBFF",
+    color: "#42516A",
   },
   eventCardTitle: {
     marginTop: 12,
-    color: "#ECE8F4",
+    color: "#182132",
     fontFamily: fontFamily.extraBold,
     fontSize: 18,
     lineHeight: 22,
   },
   eventCardTitleHero: {
-    color: "#F4F1FF",
+    color: "#182132",
     fontSize: 20,
     lineHeight: 24,
   },
   eventCardLocation: {
     marginTop: 6,
-    color: "#C9C2FF",
+    color: "#42516A",
     fontFamily: fontFamily.bold,
     fontSize: 12,
   },
   eventCardLocationHero: {
-    color: "#D9D4E6",
+    color: "#42516A",
   },
   eventCardMetaRow: {
     marginTop: 10,
@@ -615,34 +663,51 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   eventCardMetaText: {
-    color: "#918BA1",
+    color: "#42516A",
     fontFamily: fontFamily.extraBold,
     fontSize: 11,
   },
   eventCardMetaTextHero: {
-    color: "#C9C2FF",
+    color: "#42516A",
   },
   eventCardDescription: {
     marginTop: 10,
-    color: "#918BA1",
+    color: "#42516A",
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 17,
   },
   eventCardDescriptionHero: {
-    color: "#D9D4E6",
+    color: "#42516A",
   },
   feedShell: {
     flex: 1,
     marginTop: -14,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
     overflow: "hidden",
+    position: "relative",
   },
+  // feedTopBorderShadow: {
+  //   position: "absolute",
+  //   top: 0,
+  //   left: 0,
+  //   right: 0,
+  //   height: 12,
+  //   borderTopWidth: 1,
+  //   borderTopColor: colors.border,
+  //   backgroundColor: colors.surface,
+  //   shadowColor: colors.shadow,
+  //   shadowOffset: { width: 0, height: -3 },
+  //   shadowOpacity: 0.28,
+  //   shadowRadius: 10,
+  //   elevation: 6,
+  //   zIndex: 2,
+  // },
   feedContent: {
     paddingHorizontal: 18,
-    paddingTop: 22,
+    paddingTop: 24,
     paddingBottom: 0,
   },
   sectionHeader: {
@@ -656,19 +721,19 @@ const styles = StyleSheet.create({
     paddingRight: 12,
   },
   sectionTitle: {
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 18,
   },
   sectionSubtitle: {
     marginTop: 3,
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 16,
   },
   sectionAction: {
-    color: "#8F8BFF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
     letterSpacing: 0.4,
@@ -682,45 +747,23 @@ const styles = StyleSheet.create({
   },
   quickActionCard: {
     flex: 1,
-    minHeight: 108,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    alignItems: "center",
-    justifyContent: "space-between",
-    shadowColor: "#000000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.24,
-    shadowRadius: 12,
-    elevation: 6,
-  },
-  quickActionCardPrimary: {
-    backgroundColor: "#615BFF",
-    borderColor: "#615BFF",
-  },
-  quickActionIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
+    minHeight: 72,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#263E55",
-  },
-  quickActionIconPrimary: {
-    backgroundColor: "#2F425B",
+    gap: 8,
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    shadowOpacity: 0,
+    elevation: 0,
   },
   quickActionLabel: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
-    fontSize: 11,
+    fontSize: 12,
     textAlign: "center",
-    lineHeight: 14,
-  },
-  quickActionLabelPrimary: {
-    color: "#FFFFFF",
+    lineHeight: 16,
   },
   carouselContent: {
     paddingRight: 6,
@@ -729,21 +772,21 @@ const styles = StyleSheet.create({
     minHeight: 132,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
   },
   emptyFeedTitle: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
     textAlign: "center",
   },
   emptyFeedText: {
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 16,
@@ -752,10 +795,10 @@ const styles = StyleSheet.create({
   chartCard: {
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 16,
-    shadowColor: "#000000",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.24,
     shadowRadius: 12,
@@ -765,8 +808,8 @@ const styles = StyleSheet.create({
     minHeight: 148,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
     alignItems: "center",
     justifyContent: "center",
@@ -779,13 +822,13 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   chartTitle: {
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 16,
   },
   chartSubtitle: {
     marginTop: 3,
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 16,
@@ -797,10 +840,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#263E55",
+    backgroundColor: colors.accentSoft,
   },
   chartPillText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
     letterSpacing: 0.4,
@@ -825,11 +868,11 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
   },
   chartLegendText: {
     flex: 1,
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },
@@ -849,11 +892,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   attendeeAvatarText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
   },
   attendeeCardName: {
-    color: "#E9E4F3",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 11,
     textAlign: "center",

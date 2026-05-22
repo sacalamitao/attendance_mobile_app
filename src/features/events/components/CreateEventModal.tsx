@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 import { getEventDateFromInput } from "../utils/eventDate";
 import { ConfirmCreateEventModal } from "./ConfirmCreateEventModal";
 import { EventDateTimePicker } from "./EventDateTimePicker";
@@ -103,7 +104,7 @@ export function CreateEventModal({
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{modalTitle}</Text>
               <Pressable onPress={onClose} hitSlop={8}>
-                <MaterialIcons name="close" size={22} color="#D7D3E8" />
+              <MaterialIcons name="close" size={22} color={colors.text} />
               </Pressable>
             </View>
 
@@ -111,21 +112,21 @@ export function CreateEventModal({
               value={eventTitle}
               onChangeText={setEventTitle}
               placeholder="Event title"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               style={styles.modalInput}
             />
             <TextInput
               value={location}
               onChangeText={setLocation}
               placeholder="Location"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               style={styles.modalInput}
             />
             <TextInput
               value={description}
               onChangeText={setDescription}
               placeholder="Description"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               style={styles.modalInput}
             />
             <EventDateTimePicker date={date} time={time} onChangeDate={setDate} onChangeTime={setTime} />
@@ -162,15 +163,15 @@ export function CreateEventModal({
 const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.68)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     padding: 18,
     justifyContent: "center",
   },
   modalCard: {
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
   },
   modalHeader: {
@@ -180,24 +181,24 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   modalTitle: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   modalInput: {
     minHeight: 48,
     borderRadius: 10,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-    color: "#F2EEF9",
+    borderColor: colors.border,
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 13,
     paddingHorizontal: 12,
     marginBottom: 10,
   },
   modalErrorText: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.bold,
     fontSize: 12,
     marginBottom: 10,
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
   createButton: {
     height: 48,
     borderRadius: 12,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 4,
@@ -214,7 +215,7 @@ const styles = StyleSheet.create({
     opacity: 0.45,
   },
   createButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },

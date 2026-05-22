@@ -33,6 +33,7 @@ import { EventFilter, getEventFilter } from "../utils/eventFilters";
 import { formatEventTime } from "../utils/eventDate";
 import { ScreenHeroBackdrop } from "../../../shared/components/ScreenHeroBackdrop";
 import { ScreenHeroHeader } from "../../../shared/components/ScreenHeroHeader";
+import { colors } from "../../../shared/theme";
 
 interface EventsScreenProps {
   dashboardAction?: "createEvent" | "addAttendee" | "scanQr" | "reports" | null;
@@ -390,9 +391,9 @@ export function EventsScreen({
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#C9C2FF"
-            colors={["#615BFF"]}
-            progressBackgroundColor="#181824"
+            tintColor={colors.accent}
+            colors={[colors.accent]}
+            progressBackgroundColor={colors.surface}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -454,7 +455,7 @@ export function EventsScreen({
 
         {!loading && visibleEvents.length === 0 ? (
           <View style={styles.emptyState}>
-            <MaterialIcons name="event-busy" size={34} color="#716C85" />
+            <MaterialIcons name="event-busy" size={34} color={colors.textMuted} />
             <Text style={styles.emptyTitle}>No {activeFilter.toLowerCase()} events</Text>
             <Text style={styles.emptyText}>Create a new activity by tapping the add button or adjust your search.</Text>
           </View>
@@ -462,7 +463,7 @@ export function EventsScreen({
       </ScrollView>
 
       <Pressable style={styles.fab} onPress={() => setCreateOpen(true)}>
-        <MaterialIcons name="add" size={30} color="#FFFFFF" />
+        <MaterialIcons name="add" size={30} color={colors.textOnAccent} />
       </Pressable>
 
       <CreateEventModal
@@ -482,7 +483,7 @@ export function EventsScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
   },
   scrollView: {
     flex: 1,
@@ -511,12 +512,12 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   sectionHeaderTitle: {
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
   sectionHeaderAction: {
-    color: "#8F8BFF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 9,
   },
@@ -528,9 +529,9 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 102,
     borderRadius: 14,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
+    borderColor: colors.border,
     padding: 12,
     alignItems: "center",
     justifyContent: "space-between",
@@ -539,22 +540,22 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 13,
-    backgroundColor: "#2F425B",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   recentAttendeeInitials: {
-    color: "#F5F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 12,
   },
   recentAttendeeName: {
-    color: "#E9E4F3",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 11,
   },
   recentAttendeeTime: {
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.bold,
     fontSize: 9,
   },
@@ -568,12 +569,12 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   emptyTitle: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
   emptyText: {
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
   },
@@ -584,10 +585,10 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 18,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#3327FF",
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.32,
     shadowRadius: 16,

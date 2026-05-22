@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 import type { ProfileRecord, UserSession } from "../types";
 
 interface ProfileHeaderProps {
@@ -28,7 +29,7 @@ export function ProfileHeader({ session, profile }: ProfileHeaderProps) {
           </Text>
         </View>
         <View style={styles.statusBadge}>
-          <MaterialIcons name="verified" size={15} color="#9DFFCA" />
+          <MaterialIcons name="verified" size={15} color={colors.accent} />
         </View>
       </View>
 
@@ -45,9 +46,9 @@ export function ProfileHeader({ session, profile }: ProfileHeaderProps) {
 const styles = StyleSheet.create({
   card: {
     borderRadius: 18,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     padding: 16,
     marginTop: 22,
   },
@@ -60,14 +61,14 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 19,
-    backgroundColor: "#263E55",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "#5F67FF",
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarInitial: {
-    color: "#F4F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 22,
   },
@@ -75,12 +76,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 18,
   },
   email: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     marginTop: 4,
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 12,
-    backgroundColor: "rgba(39,216,111,0.12)",
+    backgroundColor: colors.successSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -102,18 +103,18 @@ const styles = StyleSheet.create({
   rolePill: {
     height: 26,
     borderRadius: 13,
-    backgroundColor: "rgba(124,120,255,0.16)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 10,
   },
   roleText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },
   metaText: {
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.bold,
     fontSize: 11,
   },

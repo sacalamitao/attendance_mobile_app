@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { store } from "./src/app/store";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 import { fontFamily } from "./src/shared/constants/typography";
+import { colors } from "./src/shared/theme";
 import BibleVerseSplash from "./src/shared/components/BibleVerseSplash";
 import { setVerseSession } from "./src/shared/state/verseSession";
 import { VerseProvider } from "./src/shared/state/VerseProvider";
@@ -77,7 +78,7 @@ export default function App() {
     return (
       <SafeAreaProvider>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator color="#7C85FF" size="large" />
+          <ActivityIndicator color={colors.accent} size="large" />
         </View>
       </SafeAreaProvider>
     );
@@ -88,7 +89,7 @@ export default function App() {
       <SafeAreaProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <Provider store={store}>
-            <StatusBar style="light" />
+            <StatusBar style="dark" />
             <RootNavigator />
           </Provider>
         </GestureHandlerRootView>
@@ -102,6 +103,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#070A13",
+    backgroundColor: colors.appBackground,
   },
 });

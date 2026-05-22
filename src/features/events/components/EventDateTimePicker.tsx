@@ -4,6 +4,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 
 import { fontFamily } from "../../../shared/constants/typography";
 import { formatDateForEventInput } from "../utils/eventDate";
+import { colors } from "../../../shared/theme";
 
 type PickerMode = "date" | "time";
 
@@ -135,25 +136,25 @@ export function EventDateTimePicker({
     <View style={styles.container}>
       <Pressable style={styles.selectionField} onPress={() => setPickerMode("date")}>
         <View style={styles.selectionIcon}>
-          <MaterialIcons name="event" size={18} color="#C9C2FF" />
+          <MaterialIcons name="event" size={18} color={colors.accentText} />
         </View>
         <View style={styles.selectionCopy}>
           <Text style={styles.selectionLabel}>Date</Text>
           <Text style={[styles.selectionValue, !date && styles.selectionValueMuted]}>{formatDateLabel(date)}</Text>
         </View>
-        <MaterialIcons name="expand-more" size={20} color="#8E899E" />
+        <MaterialIcons name="expand-more" size={20} color={colors.textMuted} />
       </Pressable>
 
       {showTime ? (
         <Pressable style={styles.selectionField} onPress={() => setPickerMode("time")}>
           <View style={styles.selectionIcon}>
-            <MaterialIcons name="schedule" size={18} color="#C9C2FF" />
+            <MaterialIcons name="schedule" size={18} color={colors.accentText} />
           </View>
           <View style={styles.selectionCopy}>
             <Text style={styles.selectionLabel}>Time</Text>
             <Text style={[styles.selectionValue, !time && styles.selectionValueMuted]}>{formatTimeLabel(time)}</Text>
           </View>
-          <MaterialIcons name="expand-more" size={20} color="#8E899E" />
+          <MaterialIcons name="expand-more" size={20} color={colors.textMuted} />
         </Pressable>
       ) : null}
 
@@ -163,7 +164,7 @@ export function EventDateTimePicker({
             <View style={styles.pickerHeader}>
               <Text style={styles.pickerTitle}>{pickerMode === "date" ? "Select Date" : "Select Time"}</Text>
               <Pressable onPress={closePicker} hitSlop={8}>
-                <MaterialIcons name="close" size={22} color="#D7D3E8" />
+                <MaterialIcons name="close" size={22} color={colors.text} />
               </Pressable>
             </View>
 
@@ -171,11 +172,11 @@ export function EventDateTimePicker({
               <View>
                 <View style={styles.calendarHeader}>
                   <Pressable style={styles.calendarNavButton} onPress={() => moveMonth(-1)}>
-                    <MaterialIcons name="chevron-left" size={22} color="#C9C2FF" />
+                    <MaterialIcons name="chevron-left" size={22} color={colors.accentText} />
                   </Pressable>
                   <Text style={styles.calendarMonthTitle}>{monthTitle}</Text>
                   <Pressable style={styles.calendarNavButton} onPress={() => moveMonth(1)}>
-                    <MaterialIcons name="chevron-right" size={22} color="#C9C2FF" />
+                    <MaterialIcons name="chevron-right" size={22} color={colors.accentText} />
                   </Pressable>
                 </View>
 
@@ -266,9 +267,9 @@ const styles = StyleSheet.create({
   selectionField: {
     minHeight: 54,
     borderRadius: 12,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
@@ -278,7 +279,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 10,
-    backgroundColor: "rgba(124,120,255,0.14)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -286,23 +287,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   selectionLabel: {
-    color: "#8E899E",
+    color: colors.textMuted,
     fontFamily: fontFamily.extraBold,
     fontSize: 9,
     textTransform: "uppercase",
   },
   selectionValue: {
-    color: "#F2EEF9",
+    color: colors.text,
     fontFamily: fontFamily.bold,
     fontSize: 14,
     marginTop: 2,
   },
   selectionValueMuted: {
-    color: "#777287",
+    color: colors.textMuted,
   },
   pickerBackdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.68)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     justifyContent: "center",
     padding: 18,
   },
@@ -310,8 +311,8 @@ const styles = StyleSheet.create({
     maxHeight: "72%",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 16,
   },
   pickerHeader: {
@@ -321,7 +322,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   pickerTitle: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 18,
   },
@@ -339,12 +340,12 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 12,
-    backgroundColor: "rgba(124,120,255,0.12)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   calendarMonthTitle: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
@@ -354,7 +355,7 @@ const styles = StyleSheet.create({
   },
   weekdayText: {
     flex: 1,
-    color: "#8E899E",
+    color: colors.textMuted,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
     textAlign: "center",
@@ -375,46 +376,46 @@ const styles = StyleSheet.create({
   },
   calendarDayToday: {
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.22)",
+    borderColor: colors.border,
   },
   calendarDayActive: {
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
   },
   calendarDayText: {
-    color: "#DAD5E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
   calendarDayTextToday: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
   },
   calendarDayTextActive: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
   },
   pickerOption: {
     minHeight: 54,
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.04)",
+    borderColor: colors.border,
     justifyContent: "center",
     paddingHorizontal: 12,
     marginBottom: 8,
   },
   pickerOptionActive: {
-    backgroundColor: "rgba(124,120,255,0.16)",
-    borderColor: "rgba(124,120,255,0.3)",
+    backgroundColor: colors.accentSoft,
+    borderColor: colors.border,
   },
   pickerOptionTitle: {
-    color: "#EEEAF6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 14,
   },
   pickerOptionTitleActive: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
   },
   pickerOptionMeta: {
-    color: "#928D9F",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
     marginTop: 2,

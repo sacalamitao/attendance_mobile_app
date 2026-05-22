@@ -1,5 +1,6 @@
 import React from "react";
 import { Animated, StyleSheet, View, ViewProps } from "react-native";
+import { gradients } from "../theme";
 
 interface ScreenHeroBackdropProps extends ViewProps {
   variant?: "default" | "wide";
@@ -78,7 +79,7 @@ const styles = StyleSheet.create({
     width: 190,
     height: 190,
     borderRadius: 95,
-    backgroundColor: "rgba(95,103,255,0.12)",
+    backgroundColor: gradients.heroTop,
   },
   topGlowWide: {
     top: -42,
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
     width: 176,
     height: 176,
     borderRadius: 88,
-    backgroundColor: "rgba(47,66,91,0.42)",
+    backgroundColor: gradients.heroBottom,
   },
   bottomGlowWide: {
     bottom: -72,

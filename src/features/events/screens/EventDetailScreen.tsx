@@ -10,6 +10,7 @@ import { EventManualAttendeeSearch } from "../components/EventManualAttendeeSear
 import type { EventItem } from "../store/eventsSlice";
 import { formatEventDate, formatEventTime } from "../utils/eventDate";
 import { buildEventAttendanceCsv, buildEventAttendanceWorkbookBase64 } from "../utils/eventReport";
+import { colors } from "../../../shared/theme";
 
 interface EventDetailScreenProps {
   activityAttendees: ActivityAttendee[];
@@ -89,16 +90,16 @@ export function EventDetailScreen({
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#C9C2FF"
-            colors={["#615BFF"]}
-            progressBackgroundColor="#181824"
+            tintColor={colors.accent}
+            colors={[colors.accent]}
+            progressBackgroundColor={colors.surface}
           />
         }
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.headerRow}>
           <Pressable onPress={onBack} style={styles.iconButton}>
-            <MaterialIcons name="arrow-back" size={21} color="#F0EDF8" />
+            <MaterialIcons name="arrow-back" size={21} color={colors.text} />
           </Pressable>
           <Text numberOfLines={1} style={styles.headerTitle}>
             Event Details
@@ -110,13 +111,13 @@ export function EventDetailScreen({
                   <Text style={styles.closeButtonText}>Report</Text>
                 </Pressable>
                 <Pressable onPress={onDeleteEvent} style={styles.headerActionButton}>
-                  <MaterialIcons name="delete-outline" size={18} color="#FFAD89" />
+                  <MaterialIcons name="delete-outline" size={18} color="#C83F56" />
                 </Pressable>
               </>
             ) : (
               <>
                 <Pressable onPress={onEditEvent} style={styles.headerActionButton}>
-                  <MaterialIcons name="edit" size={18} color="#C9C2FF" />
+                  <MaterialIcons name="edit" size={18} color={colors.accentText} />
                 </Pressable>
                 <Pressable onPress={onDeleteEvent} style={styles.closeButton}>
                   <Text style={styles.closeButtonText}>Delete</Text>
@@ -137,11 +138,11 @@ export function EventDetailScreen({
 
           <View style={styles.metaGrid}>
             <View style={styles.metaItem}>
-              <MaterialIcons name="event" size={18} color="#C9C2FF" />
+              <MaterialIcons name="event" size={18} color={colors.accentText} />
               <Text style={styles.metaValue}>{formatEventDate(event.date)}</Text>
             </View>
             <View style={styles.metaItem}>
-              <MaterialIcons name="schedule" size={18} color="#C9C2FF" />
+              <MaterialIcons name="schedule" size={18} color={colors.accentText} />
               <Text style={styles.metaValue}>{formatEventTime(event.date)}</Text>
             </View>
           </View>
@@ -151,11 +152,11 @@ export function EventDetailScreen({
           <>
             <View style={styles.actionRow}>
               <Pressable disabled={loading} onPress={onScanQr} style={styles.primaryAction}>
-                <MaterialIcons name="qr-code-scanner" size={20} color="#FFFFFF" />
+                <MaterialIcons name="qr-code-scanner" size={20} color={colors.textOnAccent} />
                 <Text style={styles.primaryActionText}>Scan QR</Text>
               </Pressable>
               <Pressable disabled={loading} onPress={onManualAdd} style={styles.secondaryAction}>
-              <MaterialIcons name="person-add-alt-1" size={20} color="#C9C2FF" />
+              <MaterialIcons name="person-add-alt-1" size={20} color={colors.accentText} />
               <Text style={styles.secondaryActionText}>New Attendee</Text>
               </Pressable>
             </View>
@@ -197,7 +198,7 @@ export function EventDetailScreen({
               </View>
               {eventClosed ? null : (
                 <Pressable onPress={() => onRemoveAttendee(activityAttendee.id)} style={styles.removeButton}>
-                  <MaterialIcons name="delete" size={21} color="#FFAD89" />
+                  <MaterialIcons name="delete" size={21} color="#C83F56" />
                 </Pressable>
               )}
             </View>
@@ -207,7 +208,7 @@ export function EventDetailScreen({
 
         {checkedInAttendees.length === 0 ? (
           <View style={styles.emptyState}>
-            <MaterialIcons name="how-to-reg" size={34} color="#716C85" />
+            <MaterialIcons name="how-to-reg" size={34} color={colors.textMuted} />
             <Text style={styles.emptyTitle}>No attendees logged</Text>
             <Text style={styles.emptyText}>Scan a QR code or add an attendee manually.</Text>
           </View>
@@ -298,7 +299,7 @@ function getInitials(value: string) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0E0D16",
+    backgroundColor: colors.appBackground,
   },
   scrollView: {
     flex: 1,
@@ -318,13 +319,13 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 13,
-    backgroundColor: "#1B1A26",
+    backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
   },
   headerTitle: {
     flex: 1,
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 18,
   },
@@ -337,28 +338,28 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 13,
-    backgroundColor: "#1B1A26",
+    backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
   },
   closeButton: {
     height: 38,
     borderRadius: 13,
-    backgroundColor: "rgba(255,173,137,0.12)",
+    backgroundColor: colors.warningSoft,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 13,
   },
   closeButtonText: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.extraBold,
     fontSize: 12,
   },
   heroCard: {
     borderRadius: 18,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     padding: 16,
     marginTop: 16,
   },
@@ -366,7 +367,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     height: 24,
     borderRadius: 12,
-    backgroundColor: "rgba(124,120,255,0.16)",
+    backgroundColor: colors.accentSoft,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
@@ -376,27 +377,27 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#7C78FF",
+    backgroundColor: colors.accent,
   },
   statusText: {
-    color: "#B7B1F9",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 9,
   },
   eventTitle: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 25,
     marginTop: 16,
   },
   eventMeta: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.bold,
     fontSize: 13,
     marginTop: 5,
   },
   eventDescription: {
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 18,
@@ -411,7 +412,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 52,
     borderRadius: 14,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
@@ -419,7 +420,7 @@ const styles = StyleSheet.create({
   },
   metaValue: {
     flex: 1,
-    color: "#DAD5E6",
+    color: colors.text,
     fontFamily: fontFamily.bold,
     fontSize: 11,
   },
@@ -432,14 +433,14 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 50,
     borderRadius: 15,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
   },
   primaryActionText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -447,16 +448,16 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 50,
     borderRadius: 15,
-    backgroundColor: "#1B1A26",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
   },
   secondaryActionText: {
-    color: "#C9C2FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -468,20 +469,20 @@ const styles = StyleSheet.create({
     marginTop: 22,
   },
   sectionTitle: {
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   countBadge: {
     height: 26,
     borderRadius: 9,
-    backgroundColor: "#302E3E",
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 9,
   },
   countBadgeText: {
-    color: "#B9B3C8",
+    color: colors.textMuted,
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
   },
@@ -492,9 +493,9 @@ const styles = StyleSheet.create({
   attendeeRow: {
     minHeight: 70,
     borderRadius: 14,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
@@ -504,12 +505,12 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: "#2F425B",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   attendeeInitials: {
-    color: "#F5F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -517,12 +518,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   attendeeName: {
-    color: "#E9E4F3",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 14,
   },
   attendeeMeta: {
-    color: "#A8A2B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
     marginTop: 3,
@@ -531,7 +532,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 12,
-    backgroundColor: "rgba(255,173,137,0.1)",
+    backgroundColor: colors.warningSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -541,35 +542,35 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   emptyTitle: {
-    color: "#D9D4E6",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
   emptyText: {
-    color: "#918BA1",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
   },
   reportBackdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     justifyContent: "center",
     padding: 18,
   },
   reportCard: {
     borderRadius: 18,
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
+    borderColor: colors.border,
     padding: 18,
   },
   reportTitle: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   reportText: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 18,
@@ -578,12 +579,12 @@ const styles = StyleSheet.create({
   reportPreview: {
     maxHeight: 220,
     borderRadius: 12,
-    backgroundColor: "#11101A",
+    backgroundColor: colors.surfaceSoft,
     padding: 12,
     marginTop: 14,
   },
   reportCsv: {
-    color: "#DAD5E6",
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
     lineHeight: 16,
@@ -592,7 +593,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -600,7 +601,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   reportButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -613,17 +614,17 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   reportSecondaryButtonText: {
-    color: "#D7D3E8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
   reportError: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.bold,
     fontSize: 12,
     lineHeight: 17,

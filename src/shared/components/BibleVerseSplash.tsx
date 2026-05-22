@@ -1,6 +1,7 @@
 import React from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { getVerseSession } from "../state/verseSession";
+import { colors } from "../theme";
 
 interface Props {
   onFinish: () => void;
@@ -54,7 +55,7 @@ export default function BibleVerseSplash({ onFinish }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#111827",
+    backgroundColor: colors.appBackground,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 28,
@@ -63,7 +64,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    color: "#A78BFA",
+    color: colors.accentText,
     fontSize: 16,
     fontWeight: "700",
     marginBottom: 22,
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
   },
   verse: {
-    color: "#FFFFFF",
+    color: colors.text,
     fontSize: 26,
     lineHeight: 38,
     textAlign: "center",
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   reference: {
-    color: "#D1D5DB",
+    color: colors.textSoft,
     fontSize: 16,
     fontWeight: "600",
   },

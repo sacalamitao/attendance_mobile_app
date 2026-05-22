@@ -8,6 +8,7 @@ import { AuthForm } from "../components/AuthForm";
 import { AuthShell } from "../components/AuthShell";
 import { clearAuthError } from "../store/authSlice";
 import { loginThunk } from "../store/authThunks";
+import { colors } from "../../../shared/theme";
 
 interface LoginScreenProps {
   onSwitchToSignup: () => void;
@@ -67,11 +68,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   footerText: {
-    color: "#A8AED1",
+    color: colors.textSoft,
     fontSize: 14,
   },
   footerAction: {
-    color: "#C7CDFF",
+    color: colors.accentText,
     fontSize: 14,
     fontWeight: "700",
   },

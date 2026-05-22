@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 
 interface ProfileStat {
   icon: React.ComponentProps<typeof MaterialIcons>["name"];
@@ -20,7 +21,7 @@ export function ProfileStatGrid({ stats }: ProfileStatGridProps) {
       {stats.map((stat) => (
         <View key={stat.label} style={styles.card}>
           <View style={styles.iconBox}>
-            <MaterialIcons name={stat.icon} size={18} color="#C9C2FF" />
+            <MaterialIcons name={stat.icon} size={18} color={colors.accentText} />
           </View>
           <Text style={styles.value}>{stat.value}</Text>
           <Text style={styles.label}>{stat.label}</Text>
@@ -40,9 +41,9 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 102,
     borderRadius: 14,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.1)",
+    borderColor: colors.border,
     padding: 12,
     justifyContent: "space-between",
   },
@@ -50,17 +51,17 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 11,
-    backgroundColor: "rgba(124,120,255,0.12)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   value: {
-    color: "#F3EFFA",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 19,
   },
   label: {
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.bold,
     fontSize: 10,
   },

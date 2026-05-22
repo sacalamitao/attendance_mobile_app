@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 
 interface AttendeesHeaderProps {
   email?: string;
@@ -19,7 +20,7 @@ export function AttendeesHeader({ email }: AttendeesHeaderProps) {
         </View>
         <Text style={styles.brandTitle}>Attendance Pro</Text>
       </View>
-      <MaterialIcons name="notifications-none" size={22} color="#C9C2FF" />
+      <MaterialIcons name="notifications-none" size={22} color={colors.accentText} />
     </View>
   );
 }
@@ -40,19 +41,19 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#263E55",
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
-    borderColor: "#5F67FF",
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarInitial: {
-    color: "#F4F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
   brandTitle: {
-    color: "#D8D2FF",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 16,
   },

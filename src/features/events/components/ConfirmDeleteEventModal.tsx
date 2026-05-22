@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
+import { colors } from "../../../shared/theme";
 
 interface ConfirmDeleteEventModalProps {
   eventTitle: string;
@@ -24,7 +25,7 @@ export function ConfirmDeleteEventModal({
       <View style={styles.backdrop}>
         <View style={styles.card}>
           <View style={styles.iconBadge}>
-            <MaterialIcons name="delete-outline" size={28} color="#FFFFFF" />
+            <MaterialIcons name="delete-outline" size={28} color={colors.textOnAccent} />
           </View>
           <Text style={styles.title}>Delete event?</Text>
           <Text style={styles.subtitle}>
@@ -48,33 +49,33 @@ export function ConfirmDeleteEventModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.72)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     justifyContent: "center",
     padding: 18,
   },
   card: {
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,173,137,0.18)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
   },
   iconBadge: {
     width: 52,
     height: 52,
     borderRadius: 17,
-    backgroundColor: "#FF6A4A",
+    backgroundColor: "#C83F56",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 14,
   },
   title: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   subtitle: {
-    color: "#A9A4B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     lineHeight: 18,
@@ -89,12 +90,12 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: colors.surfaceSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   secondaryButtonText: {
-    color: "#D7D3E8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "#FF6A4A",
+    backgroundColor: "#C83F56",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   primaryButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },

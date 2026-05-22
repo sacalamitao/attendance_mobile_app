@@ -15,6 +15,7 @@ import type { CreateAttendeePayload } from "../types";
 import { randomUUID } from "expo-crypto";
 import { ExpoBirthdatePicker } from "../../../shared/components/ExpoBirthdatePicker";
 import type { RegisteredAttendee } from "../types";
+import { colors } from "../../../shared/theme";
 
 interface CreateAttendeeModalProps {
   errorMessage?: string | null;
@@ -102,7 +103,7 @@ export function CreateAttendeeModal({
           <View style={styles.header}>
             <Text style={styles.title}>{title}</Text>
             <Pressable onPress={onClose} hitSlop={8}>
-              <MaterialIcons name="close" size={22} color="#D7D3E8" />
+              <MaterialIcons name="close" size={22} color={colors.text} />
             </Pressable>
           </View>
 
@@ -111,7 +112,7 @@ export function CreateAttendeeModal({
               value={fullName}
               onChangeText={setFullName}
               placeholder="Full name"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               style={styles.input}
             />
 
@@ -119,7 +120,7 @@ export function CreateAttendeeModal({
               value={email}
               onChangeText={setEmail}
               placeholder="Email"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               autoCapitalize="none"
               keyboardType="email-address"
               style={styles.input}
@@ -129,14 +130,14 @@ export function CreateAttendeeModal({
               value={phone}
               onChangeText={setPhone}
               placeholder="Phone"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               keyboardType="phone-pad"
               style={styles.input}
             />
 
             {/* ✅ TYPE SELECT */}
             <Pressable onPress={() => setTypeOpen(true)} style={styles.input}>
-              <Text style={{ color: type ? "#F2EEF9" : "#777287" }}>
+              <Text style={{ color: type ? colors.text : colors.textMuted }}>
                 {type || "Select Type (Men's, KKB, Women's, Children, YAN)"}
               </Text>
             </Pressable>
@@ -153,7 +154,7 @@ export function CreateAttendeeModal({
               value={address}
               onChangeText={setAddress}
               placeholder="Address"
-              placeholderTextColor="#777287"
+              placeholderTextColor={colors.textMuted}
               style={[styles.input, styles.multilineInput]}
               multiline
             />
@@ -220,8 +221,8 @@ const styles = StyleSheet.create({
     maxHeight: "88%",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.16)",
-    backgroundColor: "#181824",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     padding: 18,
   },
   header: {
@@ -231,17 +232,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    color: "#F0EDF8",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 20,
   },
   input: {
     minHeight: 48,
     borderRadius: 10,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-    color: "#F2EEF9",
+    borderColor: colors.border,
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 13,
     paddingHorizontal: 12,
@@ -254,7 +255,7 @@ const styles = StyleSheet.create({
     textAlignVertical: "top",
   },
   errorText: {
-    color: "#FFAD89",
+    color: "#C83F56",
     fontFamily: fontFamily.bold,
     fontSize: 12,
     lineHeight: 17,
@@ -263,7 +264,7 @@ const styles = StyleSheet.create({
   createButton: {
     height: 48,
     borderRadius: 12,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 4,
@@ -272,7 +273,7 @@ const styles = StyleSheet.create({
     opacity: 0.45,
   },
   createButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
@@ -280,22 +281,22 @@ const styles = StyleSheet.create({
   // TYPE DROPDOWN
   typeBackdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.4)",
+    backgroundColor: "rgba(23, 32, 51, 0.18)",
     justifyContent: "center",
     padding: 20,
   },
   typeCard: {
-    backgroundColor: "#181824",
+    backgroundColor: colors.surface,
     borderRadius: 12,
     paddingVertical: 6,
   },
   typeOption: {
     padding: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "rgba(255,255,255,0.05)",
+    borderBottomColor: colors.border,
   },
   typeText: {
-    color: "#F2EEF9",
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 14,
   },

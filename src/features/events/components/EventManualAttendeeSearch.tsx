@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { fontFamily } from "../../../shared/constants/typography";
 import type { RegisteredAttendee } from "../../attendance/types";
+import { colors } from "../../../shared/theme";
 
 interface EventManualAttendeeSearchProps {
   attendees: RegisteredAttendee[];
@@ -87,25 +88,25 @@ export function EventManualAttendeeSearch({
           <MaterialIcons
             name="person-add-alt-1"
             size={17}
-            color="#C9C2FF"
+            color={colors.accentText}
           />
         </Pressable>
       </View>
 
       <View style={styles.searchBox}>
-        <MaterialIcons name="search" size={19} color="#8E899E" />
+        <MaterialIcons name="search" size={19} color={colors.textMuted} />
 
         <TextInput
           value={query}
           onChangeText={setQuery}
           placeholder="Search by name, type, email..."
-          placeholderTextColor="#777287"
+          placeholderTextColor={colors.textMuted}
           style={styles.searchInput}
         />
 
         {query.trim() ? (
           <Pressable onPress={() => setQuery("")} hitSlop={8}>
-            <MaterialIcons name="close" size={18} color="#8E899E" />
+            <MaterialIcons name="close" size={18} color={colors.textMuted} />
           </Pressable>
         ) : null}
       </View>
@@ -113,7 +114,7 @@ export function EventManualAttendeeSearch({
       <View style={styles.results}>
         {!query.trim() ? (
           <View style={styles.emptyPrompt}>
-            <MaterialIcons name="manage-search" size={20} color="#8E899E" />
+            <MaterialIcons name="manage-search" size={20} color={colors.textMuted} />
             <Text style={styles.emptyPromptText}>Type to search the attendee master list.</Text>
           </View>
         ) : null}
@@ -160,7 +161,7 @@ export function EventManualAttendeeSearch({
                 <MaterialIcons
                   name={alreadyAdded || selected ? "check" : "add"}
                   size={19}
-                  color={alreadyAdded || selected ? "#9DFFCA" : "#FFFFFF"}
+                  color={alreadyAdded || selected ? colors.accentText : colors.textOnAccent}
                 />
               </View>
             </Pressable>
@@ -169,7 +170,7 @@ export function EventManualAttendeeSearch({
 
         {query.trim() && filteredAttendees.length === 0 ? (
           <View style={styles.emptyPrompt}>
-            <MaterialIcons name="person-search" size={20} color="#8E899E" />
+            <MaterialIcons name="person-search" size={20} color={colors.textMuted} />
             <Text style={styles.emptyPromptText}>No matching attendee found.</Text>
           </View>
         ) : null}
@@ -200,9 +201,9 @@ function getInitials(value: string) {
 const styles = StyleSheet.create({
   card: {
     borderRadius: 18,
-    backgroundColor: "#191822",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(201,194,255,0.12)",
+    borderColor: colors.border,
     padding: 14,
     marginTop: 14,
   },
@@ -215,13 +216,13 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: "#ECE8F4",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 15,
   },
 
   subtitle: {
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
     marginTop: 3,
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 13,
-    backgroundColor: "rgba(124,120,255,0.14)",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -239,9 +240,9 @@ const styles = StyleSheet.create({
   searchBox: {
     height: 46,
     borderRadius: 13,
-    backgroundColor: "#211F2D",
+    backgroundColor: colors.surfaceSoft,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
 
   searchInput: {
     flex: 1,
-    color: "#F2EEF9",
+    color: colors.text,
     fontFamily: fontFamily.semibold,
     fontSize: 12,
     paddingVertical: 0,
@@ -265,7 +266,7 @@ const styles = StyleSheet.create({
   resultRow: {
     minHeight: 58,
     borderRadius: 13,
-    backgroundColor: "rgba(255,255,255,0.035)",
+    backgroundColor: colors.surfaceSoft,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
@@ -278,21 +279,21 @@ const styles = StyleSheet.create({
 
   resultRowSelected: {
     borderWidth: 1,
-    borderColor: "rgba(157,255,202,0.32)",
-    backgroundColor: "rgba(97,91,255,0.1)",
+    borderColor: colors.border,
+    backgroundColor: colors.accentSoft,
   },
 
   avatar: {
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: "#2F425B",
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
 
   avatarInitials: {
-    color: "#F5F1FF",
+    color: colors.accentText,
     fontFamily: fontFamily.extraBold,
     fontSize: 12,
   },
@@ -302,13 +303,13 @@ const styles = StyleSheet.create({
   },
 
   resultName: {
-    color: "#E9E4F3",
+    color: colors.text,
     fontFamily: fontFamily.extraBold,
     fontSize: 13,
   },
 
   resultMeta: {
-    color: "#A8A2B7",
+    color: colors.textSoft,
     fontFamily: fontFamily.semibold,
     fontSize: 10,
     marginTop: 2,
@@ -318,23 +319,23 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 11,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },
 
   addButtonDisabled: {
-    backgroundColor: "rgba(39,216,111,0.12)",
+    backgroundColor: colors.successSoft,
   },
 
   addButtonSelected: {
-    backgroundColor: "rgba(39,216,111,0.16)",
+    backgroundColor: colors.successSoft,
   },
 
   emptyPrompt: {
     minHeight: 46,
     borderRadius: 13,
-    backgroundColor: "rgba(255,255,255,0.025)",
+    backgroundColor: colors.surfaceSoft,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
@@ -343,7 +344,7 @@ const styles = StyleSheet.create({
 
   emptyPromptText: {
     flex: 1,
-    color: "#8F899D",
+    color: colors.textMuted,
     fontFamily: fontFamily.semibold,
     fontSize: 11,
   },
@@ -351,14 +352,14 @@ const styles = StyleSheet.create({
   bulkAddButton: {
     height: 44,
     borderRadius: 14,
-    backgroundColor: "#615BFF",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 12,
   },
 
   bulkAddButtonText: {
-    color: "#FFFFFF",
+    color: colors.textOnAccent,
     fontFamily: fontFamily.extraBold,
     fontSize: 12,
   },
